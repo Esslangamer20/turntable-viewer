@@ -1,86 +1,93 @@
-<!--
-  Turntable Viewer
-  A lightweight, spritesheet-based 360° image viewer for the web.
--->
+<!-- Turntable Viewer — project documentation -->
 
 <div align="center">
-
-# ◈ TURNTABLE VIEWER
-
-### Bring every angle into view.
-
-A lightweight, interactive 360° image viewer for the web — powered by image sequences, not a 3D engine.
-
-<br/>
-
-![Status](https://img.shields.io/badge/status-in%20development-00C8F0?style=for-the-badge)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111111)
-![Dependencies](https://img.shields.io/badge/dependencies-none-7B61FF?style=for-the-badge)
-
-<br/>
-
-**Drag. Rotate. Explore.**
-
+  <h1>◈ Turntable Viewer</h1>
+  <p><strong>Every angle. One smooth interaction.</strong></p>
+  <p>
+    A lightweight JavaScript library for interactive 360° image rotation on the web.
+    Explore an object from every angle using a spritesheet — no 3D engine required.
+  </p>
+  <br>
+  <img src="https://img.shields.io/badge/Platform-Web-0B84F3?style=flat-square&logo=googlechrome&logoColor=white" alt="Web">
+  <img src="https://img.shields.io/badge/Language-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111111" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Rendering-2D%20Spritesheet-7B61FF?style=flat-square" alt="2D Spritesheet">
+  <img src="https://img.shields.io/badge/Status-In%20development-00BFFF?style=flat-square" alt="In development">
+  <br><br>
+  <strong>Drag · Rotate · Discover</strong>
 </div>
 
 ---
 
-## ▌01 — Overview
+## Acerca del proyecto
 
-**Turntable Viewer** is a small JavaScript library for displaying interactive product rotations on websites.
+**Turntable Viewer** es una biblioteca JavaScript enfocada en mostrar objetos mediante una secuencia de imágenes. A partir de un spritesheet con diferentes perspectivas, permite que el visitante rote visualmente el objeto arrastrando sobre el visor.
 
-It takes a spritesheet containing multiple views of an object and turns it into a draggable, touch-friendly viewing experience. Users can rotate the object horizontally to explore its different angles.
+Está pensado para integrarse en páginas web, demostraciones de productos, portafolios y proyectos interactivos que necesiten una vista giratoria sin recurrir a modelos 3D en tiempo real.
 
-No WebGL. No Three.js. No heavy rendering engine.
+## Objetivo
 
-Just images, JavaScript, and interaction.
+Crear un visor que sea:
 
-## ▌02 — Features
+- **Ligero:** sin depender de motores 3D como Three.js o WebGL.
+- **Fácil de integrar:** pensado para funcionar dentro de páginas existentes.
+- **Interactivo:** compatible con arrastre mediante mouse, puntero y pantalla táctil.
+- **Modular:** con responsabilidades separadas entre el núcleo, el manejo de imágenes y los estilos.
+- **Configurable:** con opciones para controlar los fotogramas y la sensibilidad de giro.
 
-| Feature | Description |
+> Estas son las metas del proyecto. La implementación se encuentra en desarrollo y las funciones se habilitarán progresivamente.
+
+## Cómo funciona
+
+El spritesheet contiene varios fotogramas del mismo objeto, cada uno visto desde un ángulo distinto. El visor calcula qué fotograma mostrar según el movimiento horizontal del usuario.
+
+<div align="center">
+  <strong>Spritesheet → Fotogramas → Entrada del usuario → Cálculo del ángulo → Vista actualizada</strong>
+</div>
+
+No se reconstruye un modelo 3D: el efecto de rotación se consigue cambiando entre imágenes.
+
+## Tecnologías
+
+- **JavaScript (ES6+):** lógica e interacción del visor.
+- **HTML:** estructura de la demostración e integración.
+- **CSS:** presentación y adaptación del componente.
+- **Spritesheets PNG:** secuencia visual que representa los distintos ángulos.
+
+No se plantea utilizar frameworks ni motores gráficos como requisito para el núcleo de la biblioteca.
+
+## Características previstas
+
+| Característica | Descripción |
 |:--|:--|
-| **360° interaction** | Rotate through an object's image sequence by dragging. |
-| **Touch-friendly** | Designed for touchscreens as well as mouse and pointer input. |
-| **Spritesheet-based** | Uses a single image containing the object's frames. |
-| **Lightweight** | No external 3D engine or runtime dependency planned. |
-| **Configurable** | Frame count, rotation sensitivity, and starting frame. |
-| **Web-native** | Built around standard JavaScript, HTML, and CSS. |
+| Rotación 360° | Recorrido por los fotogramas mediante arrastre horizontal. |
+| Entrada táctil | Interacción en pantallas táctiles. |
+| Entrada con mouse | Control desde computadoras. |
+| Spritesheet | Uso de una imagen con múltiples fotogramas. |
+| Configuración | Cantidad de fotogramas, sensibilidad y fotograma inicial. |
+| Estilos adaptables | Integración visual en distintos tamaños de pantalla. |
 
-> The project is under active development. The feature list describes the intended direction; implementation details may change.
+## Estructura del proyecto
 
-## ▌03 — How it works
-
-A spritesheet is an image that contains a sequence of frames. Each frame shows the same object from a different angle.
-
-Turntable Viewer selects the appropriate frame as the user drags across the viewer.
+La organización separa el funcionamiento principal del procesamiento de imágenes y los estilos.
 
 ```text
-      SPRITESHEET
-           │
-           ▼
-     Frame sequence
-           │
-           ▼
-    Pointer / touch input
-           │
-           ▼
-     Frame calculation
-           │
-           ▼
-    Updated object angle
+turntable-viewer/
+├── src/
+│   ├── core/
+│   │   ├── viewer.js
+│   │   └── spritesheet.js
+│   ├── styles/
+│   │   └── viewer.css
+│   └── index.js
+├── demo/
+│   ├── index.html
+│   └── assets/
+└── README.md
 ```
 
-This creates the impression of a 360° object viewer without rendering a 3D model.
+## Uso previsto
 
-## ▌04 — Getting started
-
-The library is not published as an npm package yet. Once the first usable build is available, the demo and installation instructions will be added here.
-
-For now, you can explore the source code in this repository.
-
-## ▌05 — Planned API
-
-The following is the **proposed API shape**, not a released interface:
+La interfaz pública todavía está en diseño. Esta es una referencia de cómo podría inicializarse el visor; **no representa una API publicada ni una versión funcional garantizada**.
 
 ```javascript
 const viewer = new TurntableViewer({
@@ -92,67 +99,39 @@ const viewer = new TurntableViewer({
 });
 ```
 
-| Option | Purpose | Planned default |
+| Opción | Función | Valor previsto |
 |:--|:--|:--:|
-| `container` | Target element or selector | Required |
-| `image` | Spritesheet image path | Required |
-| `frames` | Number of frames in the sequence | `15` |
-| `sensitivity` | Drag-to-rotation sensitivity | `1` |
-| `initialFrame` | Frame displayed at startup | `0` |
+| `container` | Elemento donde se mostrará el visor | Obligatorio |
+| `image` | Ruta del spritesheet | Obligatorio |
+| `frames` | Cantidad de fotogramas | `15` |
+| `sensitivity` | Sensibilidad del arrastre | `1` |
+| `initialFrame` | Fotograma inicial | `0` |
 
-The final names, defaults, and methods will be documented after the core implementation is complete.
+Los nombres y valores podrán cambiar durante el desarrollo.
 
-## ▌06 — Project structure
+## Estado del desarrollo
 
-The source is organized by responsibility so the viewer can stay maintainable as it grows.
+<em>Versión inicial — planificación y base del proyecto.</em>
 
-```text
-turntable-viewer/
-│
-├── src/
-│   ├── core/
-│   │   ├── viewer.js
-│   │   └── spritesheet.js
-│   │
-│   ├── styles/
-│   │   └── viewer.css
-│   │
-│   └── index.js
-│
-├── demo/
-│   ├── index.html
-│   └── assets/
-│
-└── README.md
-```
+El repositorio contiene la documentación y la arquitectura prevista. El núcleo del visor, la interacción y la demostración todavía están pendientes.
 
-## ▌07 — Roadmap
+## Hoja de ruta
 
-- [ ] Build the spritesheet frame manager
-- [ ] Implement the core viewer
-- [ ] Add pointer and touch interaction
-- [ ] Create responsive default styles
-- [ ] Define and document the public API
-- [ ] Build an interactive demo
-- [ ] Prepare the first stable release
+- [ ] Implementar el administrador de spritesheets.
+- [ ] Crear el núcleo de Turntable Viewer.
+- [ ] Añadir interacción con mouse, puntero y táctil.
+- [ ] Definir estilos adaptables.
+- [ ] Estabilizar la API pública.
+- [ ] Crear una demostración interactiva.
+- [ ] Preparar la primera versión estable.
 
-## ▌08 — Project principles
+## Créditos
 
-- **Keep it lightweight.** Avoid unnecessary dependencies.
-- **Keep it focused.** One job: interactive image rotation.
-- **Keep it portable.** Make integration into existing websites straightforward.
-- **Keep it understandable.** Separate responsibilities and document the API.
-
-## ▌09 — Author
-
-Created and developed by **[Esslangamer20](https://github.com/Esslangamer20)**.
+Proyecto creado y desarrollado por **[Esslangamer20](https://github.com/Esslangamer20)**.
 
 ---
 
 <div align="center">
-
-**TURNTABLE VIEWER**
-
-<sub>Simple rotation. Every angle matters.</sub>
-
+  <strong>◈ TURNTABLE VIEWER</strong>
+  <p><sub>Every angle has a story.</sub></p>
 </div>
