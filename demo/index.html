@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turntable Viewer — Demo</title>
+  <link rel="stylesheet" href="../src/styles/viewer.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #eaf7ff;
+      background: #080f20;
+      font-family: system-ui, sans-serif;
+    }
+    main { width: min(100%, 520px); text-align: center; }
+    h1 { margin-bottom: 8px; letter-spacing: .08em; }
+    p { color: #9bb4cc; line-height: 1.5; }
+    #product-viewer {
+      width: min(100%, 400px);
+      aspect-ratio: 1;
+      height: auto;
+      margin: 24px auto;
+      background-color: #111d33;
+      border: 1px solid #1d4770;
+      border-radius: 18px;
+    }
+    .hint { font-size: .9rem; }
+    code { color: #63dfff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>◈ TURNTABLE VIEWER</h1>
+    <p>Arrastra horizontalmente para explorar los fotogramas.</p>
+    <div id="product-viewer" aria-label="Visor de demostración"></div>
+    <p class="hint">También puedes usar las flechas <code>←</code> y <code>→</code>.</p>
+    <p id="status" class="hint">Cargando visor…</p>
+  </main>
+
+  <script type="module">
+    import { TurntableViewer } from "../src/index.js";
+
+    const status = document.querySelector("#status");
+
+    const viewer = new TurntableViewer({
+      container: "#product-viewer",
+      image: "./assets/turntable.png",
+      frames: 15,
+      sprite: { mode: "auto" },
+      controls: { mouse: true, touch: true, keyboard: true },
+      sensitivity: 12
+    });
+
+    viewer.ready
+      .then(() => { status.textContent = "Visor listo. ¡Arrastra para girar!"; })
+      .catch((error) => {
+        status.textContent = error.message;
+        console.error(error);
+      });
+  </script>
+</body>
+</html>
