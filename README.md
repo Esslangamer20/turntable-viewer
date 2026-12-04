@@ -38,13 +38,9 @@ Crear un visor que sea:
 
 ## Cómo funciona
 
-El spritesheet contiene varios fotogramas del mismo objeto, cada uno visto desde un ángulo distinto. El visor calcula qué fotograma mostrar según el movimiento horizontal del usuario.
+El spritesheet contiene varios fotogramas del mismo objeto, cada uno visto desde un ángulo distinto. En la primera versión, los fotogramas se organizan en **una sola tira horizontal**, de izquierda a derecha.
 
-<div align="center">
-  <strong>Spritesheet → Fotogramas → Entrada del usuario → Cálculo del ángulo → Vista actualizada</strong>
-</div>
-
-No se reconstruye un modelo 3D: el efecto de rotación se consigue cambiando entre imágenes.
+El visor calcula qué fotograma mostrar según el movimiento horizontal del usuario. No se reconstruye un modelo 3D: el efecto de rotación se consigue cambiando entre imágenes.
 
 ## Tecnologías
 
@@ -62,8 +58,10 @@ No se plantea utilizar frameworks ni motores gráficos como requisito para el n�
 | Rotación 360° | Recorrido por los fotogramas mediante arrastre horizontal. |
 | Entrada táctil | Interacción en pantallas táctiles. |
 | Entrada con mouse | Control desde computadoras. |
-| Spritesheet | Uso de una imagen con múltiples fotogramas. |
-| Configuración | Cantidad de fotogramas, sensibilidad y fotograma inicial. |
+| Teclado | Flechas izquierda y derecha para cambiar de fotograma. |
+| Spritesheet horizontal | Uso de una imagen con múltiples fotogramas en una fila. |
+| Detección automática | Cálculo del tamaño de cada fotograma a partir de la imagen y su cantidad. |
+| Configuración manual | Posibilidad de indicar ancho, alto y separación entre fotogramas. |
 | Estilos adaptables | Integración visual en distintos tamaños de pantalla. |
 
 ## Estructura del proyecto
@@ -87,27 +85,69 @@ turntable-viewer/
 
 ## Uso previsto
 
-La interfaz pública todavía está en diseño. Esta es una referencia de cómo podría inicializarse el visor; **no representa una API publicada ni una versión funcional garantizada**.
+La interfaz pública todavía está en diseño. Estos ejemplos muestran la configuración que estamos planeando; **no representan una API publicada ni una versión funcional garantizada**.
+
+### Detección automática
+
+El visor calculará el ancho de cada fotograma usando el ancho total de la imagen y la cantidad de fotogramas. La altura del fotograma corresponderá a la altura de la imagen.
 
 ```javascript
 const viewer = new TurntableViewer({
   container: "#product-viewer",
   image: "assets/product-spritesheet.png",
   frames: 15,
-  sensitivity: 1,
-  initialFrame: 0
+
+  sprite: {
+    mode: "auto"
+  },
+
+  controls: {
+    mouse: true,
+    touch: true,
+    keyboard: true
+  }
 });
 ```
 
-| Opción | Función | Valor previsto |
-|:--|:--|:--:|
-| `container` | Elemento donde se mostrará el visor | Obligatorio |
-| `image` | Ruta del spritesheet | Obligatorio |
-| `frames` | Cantidad de fotogramas | `15` |
-| `sensitivity` | Sensibilidad del arrastre | `1` |
-| `initialFrame` | Fotograma inicial | `0` |
+### Configuración manual
 
-Los nombres y valores podrán cambiar durante el desarrollo.
+También será posible especificar las dimensiones de cada fotograma y la separación entre ellos.
+
+```javascript
+const viewer = new TurntableViewer({
+  container: "#product-viewer",
+  image: "assets/product-spritesheet.png",
+  frames: 15,
+
+  sprite: {
+    mode: "manual",
+    frameWidth: 512,
+    frameHeight: 512,
+    spacing: 0
+  },
+
+  controls: {
+    mouse: true,
+    touch: true,
+    keyboard: true
+  }
+});
+```
+
+| Opción | Función |
+|:--|:--|
+| `container` | Elemento donde se mostrará el visor. |
+| `image` | Ruta del spritesheet horizontal. |
+| `frames` | Cantidad de fotogramas. |
+| `sprite.mode` | Modo de cálculo: `auto` o `manual`. |
+| `sprite.frameWidth` | Ancho de cada fotograma en modo manual. |
+| `sprite.frameHeight` | Alto de cada fotograma en modo manual. |
+| `sprite.spacing` | Separación entre fotogramas en modo manual. |
+| `controls.mouse` | Activa o desactiva el control con mouse. |
+| `controls.touch` | Activa o desactiva el control táctil. |
+| `controls.keyboard` | Activa o desactiva las flechas del teclado. |
+
+Los nombres, valores predeterminados y detalles podrán cambiar durante el desarrollo.
 
 ## Estado del desarrollo
 
@@ -117,9 +157,11 @@ El repositorio contiene la documentación y la arquitectura prevista. El núcleo
 
 ## Hoja de ruta
 
-- [ ] Implementar el administrador de spritesheets.
+- [ ] Implementar el administrador de spritesheets horizontales.
+- [ ] Añadir cálculo automático y configuración manual de fotogramas.
 - [ ] Crear el núcleo de Turntable Viewer.
 - [ ] Añadir interacción con mouse, puntero y táctil.
+- [ ] Añadir controles de teclado.
 - [ ] Definir estilos adaptables.
 - [ ] Estabilizar la API pública.
 - [ ] Crear una demostración interactiva.
