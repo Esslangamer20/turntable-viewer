@@ -85,7 +85,7 @@ turntable-viewer/
 
 ## Uso previsto
 
-La interfaz pública todavía está en diseño. Estos ejemplos muestran la configuración que estamos planeando; **no representan una API publicada ni una versión funcional garantizada**.
+La primera API funcional ya está disponible directamente desde los módulos ES. Los ejemplos siguientes muestran cómo configurar el visor en esta etapa inicial; la API puede evolucionar antes de una versión estable.
 
 ### Detección automática
 
@@ -147,11 +147,11 @@ const viewer = new TurntableViewer({
 | `controls.touch` | Activa o desactiva el control táctil. |
 | `controls.keyboard` | Activa o desactiva las flechas del teclado. |
 
-Los nombres, valores predeterminados y detalles podrán cambiar durante el desarrollo.
+La API todavía puede evolucionar durante el desarrollo. El visor expone también los métodos `setFrame(frame)`, `next()`, `previous()` y `destroy()`.
 
 ## Estado del desarrollo
 
-<em>Versión inicial — planificación y base del proyecto.</em>
+<em>Versión 0.1.0 — primera implementación funcional.</em>
 
 La primera base funcional ya está implementada: carga y cálculo de spritesheets horizontales, visor interactivo, controles de puntero y teclado, estilos y una demo de navegador. La demo necesita que se añada un archivo `demo/assets/turntable.png` con 15 fotogramas.
 
