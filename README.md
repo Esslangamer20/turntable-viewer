@@ -26,154 +26,90 @@ Está pensado para integrarse en páginas web, demostraciones de productos, port
 
 ## Objetivo
 
-Crear un visor que sea:
-
-- **Ligero:** sin depender de motores 3D como Three.js o WebGL.
-- **Fácil de integrar:** pensado para funcionar dentro de páginas existentes.
-- **Interactivo:** compatible con arrastre mediante mouse, puntero y pantalla táctil.
-- **Modular:** con responsabilidades separadas entre el núcleo, el manejo de imágenes y los estilos.
-- **Configurable:** con opciones para controlar los fotogramas y la sensibilidad de giro.
-
-> Estas son las metas del proyecto. La implementación se encuentra en desarrollo y las funciones se habilitarán progresivamente.
+Crear un visor ligero, modular, configurable y compatible con mouse, pantalla táctil, teclado y mandos de juego.
 
 ## Cómo funciona
 
-El spritesheet contiene varios fotogramas del mismo objeto, cada uno visto desde un ángulo distinto. En la primera versión, los fotogramas se organizan en **una sola tira horizontal**, de izquierda a derecha.
-
-El visor calcula qué fotograma mostrar según el movimiento horizontal del usuario. No se reconstruye un modelo 3D: el efecto de rotación se consigue cambiando entre imágenes.
+El spritesheet contiene varios fotogramas del mismo objeto, cada uno visto desde un ángulo distinto. En esta primera versión, los fotogramas se organizan en una sola tira horizontal. El visor cambia de fotograma según la entrada del usuario; no reconstruye un modelo 3D.
 
 ## Tecnologías
 
-- **JavaScript (ES6+):** lógica e interacción del visor.
-- **HTML:** estructura de la demostración e integración.
-- **CSS:** presentación y adaptación del componente.
-- **Spritesheets PNG:** secuencia visual que representa los distintos ángulos.
+- JavaScript (ES6+), HTML y CSS.
+- Spritesheets PNG horizontales.
+- Gamepad API del navegador para mandos compatibles.
 
-No se plantea utilizar frameworks ni motores gráficos como requisito para el núcleo de la biblioteca.
+No se requieren frameworks, motores 3D ni WebGL para el núcleo.
 
-## Características previstas
+## Características
 
-| Característica | Descripción |
+| Característica | Estado |
 |:--|:--|
-| Rotación 360° | Recorrido por los fotogramas mediante arrastre horizontal. |
-| Entrada táctil | Interacción en pantallas táctiles. |
-| Entrada con mouse | Control desde computadoras. |
-| Teclado | Flechas izquierda y derecha para cambiar de fotograma. |
-| Spritesheet horizontal | Uso de una imagen con múltiples fotogramas en una fila. |
-| Detección automática | Cálculo del tamaño de cada fotograma a partir de la imagen y su cantidad. |
-| Configuración manual | Posibilidad de indicar ancho, alto y separación entre fotogramas. |
-| Estilos adaptables | Integración visual en distintos tamaños de pantalla. |
+| Rotación mediante mouse y puntero | Implementado |
+| Entrada táctil | Implementado |
+| Flechas del teclado | Implementado |
+| Stick horizontal de mandos compatibles | Implementado |
+| Detección automática de fotogramas | Implementado |
+| Configuración manual de spritesheet | Implementado |
+| API modular | En desarrollo |
 
 ## Estructura del proyecto
-
-La organización separa el funcionamiento principal del procesamiento de imágenes y los estilos.
 
 ```text
 turntable-viewer/
 ├── src/
 │   ├── core/
 │   │   ├── viewer.js
-│   │   └── spritesheet.js
+│   │   ├── spritesheet.js
+│   │   └── gamepad.js
 │   ├── styles/
 │   │   └── viewer.css
 │   └── index.js
 ├── demo/
-│   ├── index.html
-│   └── assets/
+│   └── index.html
 └── README.md
 ```
 
-## Uso previsto
-
-La primera API funcional ya está disponible directamente desde los módulos ES. Los ejemplos siguientes muestran cómo configurar el visor en esta etapa inicial; la API puede evolucionar antes de una versión estable.
-
-### Detección automática
-
-El visor calculará el ancho de cada fotograma usando el ancho total de la imagen y la cantidad de fotogramas. La altura del fotograma corresponderá a la altura de la imagen.
+## Uso
 
 ```javascript
+import { TurntableViewer } from "./src/index.js";
+
 const viewer = new TurntableViewer({
   container: "#product-viewer",
   image: "assets/product-spritesheet.png",
   frames: 15,
-
-  sprite: {
-    mode: "auto"
-  },
-
+  sprite: { mode: "auto" },
   controls: {
     mouse: true,
     touch: true,
-    keyboard: true
+    keyboard: true,
+    gamepad: true
   }
 });
 ```
 
-### Configuración manual
+### Opciones de controles
 
-También será posible especificar las dimensiones de cada fotograma y la separación entre ellos.
+| Opción | Predeterminado | Función |
+|:--|:--:|:--|
+| `controls.mouse` | `true` | Arrastre con mouse |
+| `controls.touch` | `true` | Arrastre táctil |
+| `controls.keyboard` | `true` | Flechas izquierda/derecha |
+| `controls.gamepad` | `true` | Activa la Gamepad API |
+| `controls.gamepadAxis` | `0` | Eje horizontal del stick izquierdo en mandos estándar |
+| `controls.gamepadDeadzone` | `0.18` | Zona muerta para evitar movimientos involuntarios |
+| `controls.gamepadSpeed` | `8` | Fotogramas por segundo a inclinación máxima |
 
-```javascript
-const viewer = new TurntableViewer({
-  container: "#product-viewer",
-  image: "assets/product-spritesheet.png",
-  frames: 15,
+El stick horizontal gira el objeto en ambas direcciones. La velocidad depende de cuánto se incline el stick. El mando debe estar conectado y reconocido por el navegador; el orden de ejes puede variar entre mandos no estándar.
 
-  sprite: {
-    mode: "manual",
-    frameWidth: 512,
-    frameHeight: 512,
-    spacing: 0
-  },
-
-  controls: {
-    mouse: true,
-    touch: true,
-    keyboard: true
-  }
-});
-```
-
-| Opción | Función |
-|:--|:--|
-| `container` | Elemento donde se mostrará el visor. |
-| `image` | Ruta del spritesheet horizontal. |
-| `frames` | Cantidad de fotogramas. |
-| `sprite.mode` | Modo de cálculo: `auto` o `manual`. |
-| `sprite.frameWidth` | Ancho de cada fotograma en modo manual. |
-| `sprite.frameHeight` | Alto de cada fotograma en modo manual. |
-| `sprite.spacing` | Separación entre fotogramas en modo manual. |
-| `controls.mouse` | Activa o desactiva el control con mouse. |
-| `controls.touch` | Activa o desactiva el control táctil. |
-| `controls.keyboard` | Activa o desactiva las flechas del teclado. |
-
-La API todavía puede evolucionar durante el desarrollo. El visor expone también los métodos `setFrame(frame)`, `next()`, `previous()` y `destroy()`.
+El visor expone también `setFrame(frame)`, `next()`, `previous()` y `destroy()`. Para desactivar el mando, usa `controls: { gamepad: false }`.
 
 ## Estado del desarrollo
 
-<em>Versión 0.1.0 — primera implementación funcional.</em>
+**Versión 0.2.0 — compatibilidad inicial con Gamepad API.**
 
-La primera base funcional ya está implementada: carga y cálculo de spritesheets horizontales, visor interactivo, controles de puntero y teclado, estilos y una demo de navegador. La demo necesita que se añada un archivo `demo/assets/turntable.png` con 15 fotogramas.
-
-## Hoja de ruta
-
-- [x] Implementar el administrador de spritesheets horizontales.
-- [x] Añadir cálculo automático y configuración manual de fotogramas.
-- [x] Crear el núcleo de Turntable Viewer.
-- [x] Añadir interacción con mouse, puntero y táctil.
-- [x] Añadir controles de teclado.
-- [x] Definir estilos base.
-- [ ] Estabilizar la API pública.
-- [x] Crear una demostración interactiva (requiere añadir el spritesheet de prueba).
-- [ ] Preparar la primera versión estable.
+La compatibilidad con mandos es opcional y depende del navegador, el sistema operativo y el modo en que el mando se conecte.
 
 ## Créditos
 
 Proyecto creado y desarrollado por **[Esslangamer20](https://github.com/Esslangamer20)**.
-
----
-
-<div align="center">
-  <strong>◈ TURNTABLE VIEWER</strong>
-  <p><sub>Every angle has a story.</sub></p>
-</div>
