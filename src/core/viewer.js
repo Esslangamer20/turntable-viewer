@@ -1,4 +1,5 @@
 import { Spritesheet } from "./spritesheet.js";
+import { GamepadController } from "./gamepad.js";
 
 const mod = (value, divisor) => ((value % divisor) + divisor) % divisor;
 
@@ -29,13 +30,20 @@ export class TurntableViewer {
     this.controls = {
       mouse: controls.mouse !== false,
       touch: controls.touch !== false,
-      keyboard: controls.keyboard !== false
+      keyboard: controls.keyboard !== false,
+      gamepad: controls.gamepad !== false
+    };
+    this.gamepadOptions = {
+      axis: controls.gamepadAxis ?? 0,
+      deadzone: controls.gamepadDeadzone ?? 0.18,
+      speed: controls.gamepadSpeed ?? 8
     };
     this.sensitivity = sensitivity;
     this.invert = invert;
     this.currentFrame = 0;
     this.dragging = false;
     this.listeners = [];
+    this.gamepadController = null;
 
     this.element.classList.add("turntable-viewer");
     this.element.setAttribute("role", "img");
@@ -54,6 +62,11 @@ export class TurntableViewer {
     this.ready = this.spritesheet.load().then(() => {
       this.renderFrame(initialFrame);
       this.bindEvents();
+
+      if (this.controls.gamepad) {
+        this.gamepadController = new GamepadController(this, this.gamepadOptions);
+      }
+
       return this;
     });
 
@@ -145,6 +158,9 @@ export class TurntableViewer {
   }
 
   destroy() {
+    this.gamepadController?.destroy();
+    this.gamepadController = null;
+
     this.listeners.forEach(([target, event, handler, options]) => {
       target.removeEventListener(event, handler, options);
     });
