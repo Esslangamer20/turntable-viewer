@@ -153,18 +153,18 @@ Los nombres, valores predeterminados y detalles podrán cambiar durante el desar
 
 <em>Versión inicial — planificación y base del proyecto.</em>
 
-El repositorio contiene la documentación y la arquitectura prevista. El núcleo del visor, la interacción y la demostración todavía están pendientes.
+La primera base funcional ya está implementada: carga y cálculo de spritesheets horizontales, visor interactivo, controles de puntero y teclado, estilos y una demo de navegador. La demo necesita que se añada un archivo `demo/assets/turntable.png` con 15 fotogramas.
 
 ## Hoja de ruta
 
-- [ ] Implementar el administrador de spritesheets horizontales.
-- [ ] Añadir cálculo automático y configuración manual de fotogramas.
-- [ ] Crear el núcleo de Turntable Viewer.
-- [ ] Añadir interacción con mouse, puntero y táctil.
-- [ ] Añadir controles de teclado.
-- [ ] Definir estilos adaptables.
+- [x] Implementar el administrador de spritesheets horizontales.
+- [x] Añadir cálculo automático y configuración manual de fotogramas.
+- [x] Crear el núcleo de Turntable Viewer.
+- [x] Añadir interacción con mouse, puntero y táctil.
+- [x] Añadir controles de teclado.
+- [x] Definir estilos base.
 - [ ] Estabilizar la API pública.
-- [ ] Crear una demostración interactiva.
+- [x] Crear una demostración interactiva (requiere añadir el spritesheet de prueba).
 - [ ] Preparar la primera versión estable.
 
 ## Créditos
